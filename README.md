@@ -9,7 +9,24 @@ conviene **rotar dados con gemas** y lleva tus estadísticas y tu banca.
 - **Frontend:** React 19 · Vite · pnpm (sin librerías de UI ni de gráficos)
 - **Despliegue local:** Docker Compose
 
-## Qué hace
+## Así se ve
+
+**1. Nueva partida.** Eliges bote y gemas, y quién empieza. El tablero SVG se dibuja entero en pantalla y el aviso «Teclado listo» indica que se puede jugar solo con las teclas.
+
+![Nueva partida](docs/img/01-nueva-partida.png)
+
+**2. El consejo de la IA.** Con los dados de la tirada, la red neuronal propone el plan completo (aquí, dos movimientos), lo dibuja sobre el tablero con flechas y calcula tu probabilidad de ganar.
+
+![Plan recomendado](docs/img/02-plan-recomendado.png)
+
+**3. Cierre de la partida.** El plan lleva la última ficha a la meta. El medidor llega al 100 % y la curva de la derecha resume cómo evolucionó la partida.
+
+![Final de partida](docs/img/03-final-de-partida.png)
+
+## Qué incluye
+
+La partida en vivo es el núcleo del proyecto. Las pestañas de estadísticas, banca y
+entrenamiento completan el ciclo: medir cómo juegas, gestionar el bote y reentrenar la IA.
 
 **Partida en vivo**
 - Registro rápido con teclado (1–6, Enter, ←, R…) o táctil.
@@ -137,4 +154,4 @@ ficha movida. En el pasillo final hace falta tiro exacto.
 
 ## Licencia
 
-Proyecto personal. Todos los derechos reservados.
+Licencia [PolyForm Noncommercial 1.0.0](LICENSE): puedes verlo, estudiarlo y usarlo con fines personales o educativos. El uso comercial requiere mi autorización.
