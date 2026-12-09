@@ -38,3 +38,6 @@ Thumbs.db
 
 # Volcados generados por unir_proyecto.sh
 codigo_*.txt
+
+# Script local para volcar el código
+unir_proyecto.sh

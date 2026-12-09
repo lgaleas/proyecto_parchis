@@ -38,8 +38,8 @@ conviene **rotar dados con gemas** y lleva tus estadísticas y tu banca.
 Requisitos: Docker con Compose. Los comandos son para la shell **fish**.
 
 ```fish
-git clone git@github.com:TU_USUARIO/TU_REPO.git
-cd TU_REPO
+git clone https://github.com/lgaleas/proyecto_parchis.git
+cd proyecto_parchis
 
 # UID/GID de tu usuario (fish no exporta $UID)
 printf "UID=%s\nGID=%s\nPARCHIS_PROCESOS=\n" (id -u) (id -g) > .env
@@ -137,4 +137,4 @@ ficha movida. En el pasillo final hace falta tiro exacto.
 
 ## Licencia
 
-Pendiente de elegir.
+Proyecto personal. Todos los derechos reservados.
