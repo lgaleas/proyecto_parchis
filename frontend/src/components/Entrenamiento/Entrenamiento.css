@@ -1,0 +1,270 @@
+/* frontend/src/components/Entrenamiento/Entrenamiento.css */
+/* Lo propio del entrenamiento. Campos, selects y segmentados viven en styles/base/forms.css. */
+
+/* ===== Progreso de la corrida ===== */
+
+.train-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-basis: 100%;
+}
+
+.train-progress .progress {
+  flex-basis: auto;
+}
+
+.train-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.train-subprogress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--warning-text);
+}
+
+.progress.sub {
+  height: 4px;
+}
+
+.progress.sub::-webkit-progress-value {
+  background: var(--warning-text);
+}
+
+.progress.sub::-moz-progress-bar {
+  background: var(--warning-text);
+}
+
+.eta {
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+}
+
+.eta > .icon {
+  margin-right: var(--space-2);
+}
+
+.eta b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.eta.muted {
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+}
+
+/* ===== Plan de evaluaciones ===== */
+
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.plan-item {
+  display: grid;
+  grid-template-columns: 12px minmax(120px, auto) minmax(140px, auto) 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-8);
+  background: var(--surface-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+}
+
+.plan-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-strong);
+}
+
+.plan-item.done .plan-dot {
+  border-color: var(--success-text);
+  background: var(--success-text);
+}
+
+.plan-item.current {
+  background: var(--warning-bg);
+}
+
+.plan-item.current .plan-dot {
+  border-color: var(--warning-text);
+  background: var(--warning-text);
+  animation: plan-pulse 1.2s ease-in-out infinite;
+}
+
+.plan-item.pending {
+  color: var(--text-muted);
+}
+
+.plan-name {
+  font-weight: 700;
+}
+
+.plan-at {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.plan-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes plan-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (max-width: 640px) {
+  .plan-item {
+    grid-template-columns: 12px 1fr;
+  }
+
+  .plan-at,
+  .plan-result {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+/* ===== Formulario ===== */
+
+.train-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.train-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.train-grid .toggle {
+  align-self: center;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.depth-picker {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Secciones plegables: opciones avanzadas y parámetros de la corrida */
+.advanced summary {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: var(--space-2) 0;
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.advanced .train-grid,
+.advanced .run-args {
+  margin-top: var(--space-2);
+}
+
+@media (pointer: coarse) {
+  .advanced summary {
+    min-height: var(--tap);
+  }
+}
+
+/* Estimación de duración: no es un consejo de la IA, va en color de marca */
+.estimate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--brand-soft);
+  border-radius: var(--radius-8);
+  background: var(--brand-bg);
+}
+
+.estimate p {
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+}
+
+.estimate b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.train-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.train-actions .hint {
+  margin-top: 0;
+}
+
+@media (max-width: 599px) {
+  .train-actions > button {
+    flex: 1 1 100%;
+  }
+
+  .depth-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.run-args {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.console {
+  max-height: 320px;
+  overflow: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-8);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-item.current .plan-dot {
+    animation: none;
+  }
+}

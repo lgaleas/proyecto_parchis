@@ -1,0 +1,122 @@
+/* frontend/src/styles/game/hud.css */
+/* Estado, correcciones, modo ajustar y notificación flotante. */
+
+/* ===== Estado ===== */
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.status-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.status-head h2 {
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+}
+
+.status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Fila siempre presente (24px): el aviso de dobles aparece sin desplazar nada */
+.status-warning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-8);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  color: var(--danger-text);
+}
+
+.status-warning:not(:empty) {
+  background: var(--danger-bg);
+}
+
+/* ===== Correcciones (2 filas) ===== */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.controls-row-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.controls-row-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: var(--space-2);
+}
+
+.controls button {
+  min-height: 36px;
+  height: 36px;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+.controls button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .controls button {
+    min-height: var(--tap);
+    height: var(--tap);
+  }
+}
+
+/* ===== Ajustar tablero ===== */
+
+.adjust {
+  border-color: var(--info);
+  box-shadow: 0 0 0 1px var(--info), var(--shadow-md);
+}
+
+/* ===== Notificación flotante ===== */
+
+.notification {
+  position: fixed;
+  top: calc(var(--appbar) + var(--space-4));
+  left: 50%;
+  z-index: 1000;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--space-4));
+  padding: var(--space-3) var(--space-6);
+  border-left: 4px solid var(--danger);
+  border-radius: var(--radius-8);
+  background: var(--surface-3);
+  color: var(--text);
+  font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-50%);
+  animation: slide-down 0.28s ease-out;
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

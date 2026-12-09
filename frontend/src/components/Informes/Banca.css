@@ -1,0 +1,86 @@
+/* frontend/src/components/Informes/Banca.css */
+
+.bankroll-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.bankroll-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.bankroll-actions .hint {
+  margin-top: 0;
+}
+
+.bankroll-moves {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+}
+
+/* Lista con icono por fila (subir / bajar, motivos, pendientes): sin viñeta, icono alineado al texto */
+ul.bankroll-moves {
+  padding-left: 0;
+  list-style: none;
+}
+
+ul.bankroll-moves li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+ul.bankroll-moves li > span:not(.bankroll-close) {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+ul.bankroll-moves .icon {
+  margin-top: var(--space-1);
+}
+
+/* Cerrar una partida pendiente: quién ganó */
+.bankroll-close {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.bankroll-close button {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+@media (pointer: coarse) {
+  .bankroll-close button {
+    min-height: var(--tap);
+  }
+}
+
+@media (max-width: 599px) {
+  .bankroll-moves {
+    font-size: var(--fs-12);
+    line-height: var(--lh-20);
+  }
+
+  .bankroll-actions > button,
+  .bankroll-close {
+    flex: 1 1 auto;
+  }
+
+  .bankroll-close button {
+    flex: 1 1 0;
+  }
+}

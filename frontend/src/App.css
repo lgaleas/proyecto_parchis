@@ -1,0 +1,151 @@
+/* frontend/src/App.css */
+
+.app-bar {
+  position: sticky;
+  top: 0;
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: var(--appbar);
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.app-brand .icon {
+  color: var(--brand-text);
+}
+
+.app-brand-tag {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-4);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  font-weight: 800;
+}
+
+.app-nav {
+  flex: none;
+}
+
+/* Entrenando: ancho fijo, siempre ocupa su sitio (oculto no mueve nada) */
+.train-pill {
+  flex: none;
+  width: 136px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0 var(--space-2);
+  border-color: var(--info);
+  border-radius: var(--radius-pill);
+  background: var(--info-bg);
+  color: var(--info-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+.train-pill .icon {
+  animation: tab-pulse 1.2s ease-in-out infinite;
+}
+
+.train-pill.idle {
+  visibility: hidden;
+}
+
+/* Porcentaje del entrenamiento sobre la pestaña */
+.tab-badge {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--info-bg);
+  color: var(--info-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  animation: tab-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes tab-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@media (min-width: 900px) {
+  .app-bar {
+    padding: 0 var(--space-6);
+  }
+}
+
+/* ===== Móvil: navegación inferior ===== */
+
+@media (max-width: 899px) {
+  #root {
+    padding-bottom: calc(var(--bottom-nav) + var(--safe-bottom));
+  }
+
+  /* Sin backdrop-filter: si no, el nav fijo se anclaría a la cabecera y no a la pantalla */
+  .app-bar {
+    backdrop-filter: none;
+    background: var(--bg);
+  }
+
+  .app-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 800;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    height: calc(var(--bottom-nav) + var(--safe-bottom));
+    padding: 0 0 var(--safe-bottom);
+    overflow: visible;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background: var(--surface);
+  }
+
+  .app-nav .tab {
+    position: relative;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-height: var(--bottom-nav);
+    padding: var(--space-2) var(--space-1);
+    border-radius: 0;
+  }
+
+  .app-nav .tab .icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .app-nav .tab.active,
+  .app-nav .tab.active:hover:not(:disabled) {
+    background: transparent;
+    border-color: transparent;
+    color: var(--brand-text);
+    box-shadow: inset 0 4px 0 var(--brand);
+  }
+
+  .tab-badge {
+    position: absolute;
+    top: var(--space-1);
+    left: 50%;
+    margin-left: var(--space-2);
+  }
+}

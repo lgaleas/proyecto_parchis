@@ -1,0 +1,35 @@
+# docker-compose.yml
+services:
+  backend:
+    build: ./backend
+    container_name: parchis_backend
+    # UID/GID se leen del archivo .env (fish no exporta $UID).
+    user: "${UID:-1000}:${GID:-1000}"
+    # tini como PID 1: recoge los procesos huérfanos (pools de búsqueda tras una recarga) y no quedan zombis
+    init: true
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      # Ese usuario no existe en la imagen: sin HOME escribible, torch no tiene dónde dejar cachés
+      - HOME=/tmp
+      # Procesos de TODO el sistema (app/paralelo.py). Vacío = la medida de
+      # `rendimiento --barrido --guardar` o, sin medir, todos los hilos que ve el contenedor.
+      # Ponlo en .env (PARCHIS_PROCESOS=12) para forzarlo; 1 = todo en serie.
+      - PARCHIS_PROCESOS=${PARCHIS_PROCESOS:-}
+
+  frontend:
+    build: ./frontend
+    container_name: parchis_frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - API_TARGET=http://backend:8000
+    depends_on:
+      - backend

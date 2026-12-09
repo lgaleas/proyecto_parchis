@@ -1,0 +1,162 @@
+/* frontend/src/index.css */
+
+:root {
+  color-scheme: dark;
+
+  /* Espaciado: múltiplos de 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radios */
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-pill: 1000px;
+
+  /* Tipografía */
+  --fs-12: 12px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --lh-16: 16px;
+  --lh-20: 20px;
+  --lh-24: 24px;
+  --lh-28: 28px;
+  --lh-32: 32px;
+
+  /* Estructura */
+  --appbar: 56px;
+  --bottom-nav: 64px;
+  --tap: 40px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace;
+
+  /* Superficies */
+  --bg: #0C1018;
+  --bg-glow: #182234;
+  --surface: #141A26;
+  --surface-2: #1C2434;
+  --surface-3: #242F44;
+  --surface-4: #2E3B54;
+  --border: #263147;
+  --border-strong: #384664;
+  --text: #F0F4FA;
+  --text-muted: #94A3B8;
+
+  /* Marca (teal): navegación y acción primaria */
+  --brand: #0F766E;
+  --brand-hover: #115E59;
+  --brand-ink: #FFFFFF;
+  --brand-text: #5EEAD4;
+  --brand-bg: rgb(45 212 191 / 0.14);
+  --brand-soft: rgb(45 212 191 / 0.48);
+
+  /* Dorado: SOLO recomendación de la IA */
+  --accent: #FFD700;
+  --accent-hover: #FFE34D;
+  --accent-ink: #2C1A12;
+  --accent-bg: rgb(255 215 0 / 0.14);
+  --accent-soft: rgb(255 215 0 / 0.48);
+
+  /* Semánticos */
+  --success: #16A34A;
+  --success-bg: rgb(34 197 94 / 0.16);
+  --success-text: #86EFAC;
+  --danger: #DC2626;
+  --danger-bg: rgb(239 68 68 / 0.16);
+  --danger-text: #FCA5A5;
+  --info: #2563EB;
+  --info-bg: rgb(59 130 246 / 0.16);
+  --info-text: #93C5FD;
+  --warning: #D97706;
+  --warning-bg: rgb(245 158 11 / 0.16);
+  --warning-text: #FCD34D;
+
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.36);
+  --shadow-lg: 0 12px 40px rgb(0 0 0 / 0.52);
+
+  /* Asientos (por defecto empieza el usuario = rojo) */
+  --mine: #E2553B;
+  --rival: #E8B019;
+}
+
+[data-starter="rival"] {
+  --mine: #E8B019;
+  --rival: #E2553B;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+b,
+strong {
+  font-weight: 700;
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num-right {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,30 @@
+/* frontend/src/components/Status/Status.css */
+
+/* Control de gemas: quitar, restantes/máximo y añadir (cambia el máximo a mitad de partida) */
+.gem-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+button.gem-step {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+}
+
+button.gem-step.add {
+  border-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Pantallas táctiles: objetivo de 32px como mínimo */
+@media (pointer: coarse) {
+  button.gem-step {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+}

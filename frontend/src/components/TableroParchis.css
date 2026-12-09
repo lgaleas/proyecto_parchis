@@ -1,0 +1,15 @@
+/* frontend/src/components/TableroParchis.css */
+/*
+ * Estilos de la partida en vivo (y de las piezas que reutiliza la repetición).
+ * Las primitivas (botón, chip, panel, tabla...) viven en styles/base; el
+ * tablero, en components/Board/Board.css.
+ */
+@import '../styles/game/layout.css';
+@import '../styles/game/seat-bar.css';
+@import '../styles/game/setup.css';
+@import '../styles/game/hud.css';
+@import '../styles/game/keyboard.css';
+@import '../styles/game/dice.css';
+@import '../styles/game/meter.css';
+@import '../styles/game/advice.css';
+@import '../styles/game/events.css';

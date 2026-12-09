@@ -1,0 +1,27 @@
+/* frontend/src/components/Icon/Icon.css */
+
+.icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Icono al inicio de un título */
+h2 > .icon:first-child,
+h3 > .icon:first-child {
+  margin-right: var(--space-2);
+}
+
+.icon.spin {
+  animation: icon-spin 1s linear infinite;
+}
+
+@keyframes icon-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon.spin {
+    animation: none;
+  }
+}

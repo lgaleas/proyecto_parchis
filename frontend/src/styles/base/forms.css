@@ -1,0 +1,157 @@
+/* frontend/src/styles/base/forms.css */
+/*
+ * Campos de formulario, valores rápidos, selectores segmentados e interruptores.
+ * Los usan la partida (Setup, Ajustar), los informes, la banca y el entrenamiento.
+ * Color de marca (teal): el dorado queda reservado a la IA.
+ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.field .hint {
+  margin-top: 0;
+}
+
+/* 16px de fuente: iOS no hace zoom al enfocar el campo */
+.field input,
+.field select {
+  width: 100%;
+  height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-8);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+}
+
+.field input {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--brand-text);
+  box-shadow: 0 0 0 4px var(--brand-bg);
+}
+
+.field input.invalid {
+  border-color: var(--danger-text);
+}
+
+.field input:disabled,
+.field select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Valores rápidos ===== */
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.preset-btn {
+  min-height: 28px;
+  padding: 0 var(--space-2);
+  border-color: var(--border);
+  border-radius: var(--radius-4);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.preset-btn.active {
+  background: var(--brand-bg);
+  border-color: var(--brand-text);
+  color: var(--brand-text);
+}
+
+/* ===== Selector segmentado (una opción de varias) ===== */
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-8);
+  background: var(--surface-2);
+}
+
+.segmented button {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border-color: transparent;
+  border-radius: var(--radius-4);
+  background: transparent;
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+.segmented button.active {
+  background: var(--info);
+  border-color: var(--info);
+  color: #fff;
+}
+
+/* ===== Interruptor (casilla con texto) ===== */
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.toggle input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--brand);
+}
+
+/* ===== Táctil: objetivos de 32-40px ===== */
+
+@media (pointer: coarse) {
+  .preset-btn {
+    min-height: 32px;
+    padding: 0 var(--space-3);
+  }
+
+  .segmented button {
+    min-height: var(--tap);
+  }
+
+  .toggle {
+    min-height: var(--tap);
+  }
+
+  .toggle input {
+    width: 20px;
+    height: 20px;
+  }
+}

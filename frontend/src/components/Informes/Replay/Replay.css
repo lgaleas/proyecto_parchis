@@ -1,0 +1,421 @@
+/* frontend/src/components/Informes/Replay/Replay.css */
+/* Repetición de una partida. Móvil: tablero, línea de tiempo, paso actual y registros. Escritorio: dos columnas. */
+
+.replay {
+  /* Marcas de la repetición: ni rojo ni amarillo (son los colores de asiento) y distintas entre sí */
+  --mark-capture: #FB7185;
+  --mark-meta: #4ADE80;
+  --mark-punish: #C084FC;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .replay {
+    grid-template-columns: minmax(0, 1fr) 336px;
+  }
+}
+
+.replay-main,
+.replay-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Franjas de jugador (con sus dados) arriba y abajo del tablero */
+.replay-stage {
+  --bar: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-self: center;
+  width: min(100%, 600px);
+}
+
+/* Cada marca (leyenda, carril de la línea de tiempo y registro) toma su color de aquí */
+.tl-key.capture,
+.tl-mark.capture,
+.log-mark.capture {
+  --mark: var(--mark-capture);
+}
+
+.tl-key.meta,
+.tl-mark.meta,
+.log-mark.meta {
+  --mark: var(--mark-meta);
+}
+
+.tl-key.punish,
+.tl-mark.punish,
+.log-mark.punish {
+  --mark: var(--mark-punish);
+}
+
+/* ===== Paso actual + controles ===== */
+
+.replay-deck {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-left: 4px solid var(--seat, var(--border-strong));
+}
+
+.deck-now {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 96px;
+}
+
+.deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.deck-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.deck-meter b {
+  font-size: var(--fs-20);
+  line-height: var(--lh-24);
+  font-weight: 800;
+}
+
+.deck-text {
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: 700;
+}
+
+.deck-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.deck-events {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  color: var(--text-muted);
+}
+
+.replay-controls {
+  display: grid;
+  grid-template-columns: 40px 40px minmax(0, 1fr) 40px 40px;
+  gap: var(--space-2);
+}
+
+.replay-controls button {
+  min-width: 0;
+  padding: 0;
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+}
+
+.replay-controls .replay-play {
+  font-weight: 800;
+}
+
+.replay-turns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.replay-turns button {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+.replay-turns button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.replay-speed {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ===== Línea de tiempo ===== */
+
+.replay-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tl-head,
+.tl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.tl-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Leyenda y marcas: icono + color propio, mismo en toda la repetición */
+.tl-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--mark) 16%, transparent);
+  color: var(--mark);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+}
+
+.tl-track {
+  position: relative;
+  height: 64px;
+  border-radius: var(--radius-8);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.tl-track:focus-within {
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+.tl-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tl-area.mine {
+  fill: var(--mine);
+  fill-opacity: 0.32;
+}
+
+.tl-area.rival {
+  fill: var(--rival);
+  fill-opacity: 0.32;
+}
+
+.tl-mid {
+  stroke: rgb(255 255 255 / 0.2);
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.tl-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.tl-cursor {
+  stroke: var(--brand-text);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.tl-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Carril de marcas bajo la curva: mismo ancho que la pista, sin recortar los iconos de los extremos */
+.tl-marks {
+  position: relative;
+  height: 16px;
+}
+
+.tl-mark {
+  position: absolute;
+  top: 0;
+  display: flex;
+  color: var(--mark);
+  transform: translateX(-50%);
+}
+
+.tl-foot {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+/* ===== Registros navegables y paginados ===== */
+
+.replay-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.log-head h3 {
+  margin-bottom: 0;
+}
+
+/* Reserva la altura de una página completa: el paginador no salta en la última */
+.log-list {
+  --row: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: calc(var(--log-rows, 10) * (var(--row) + var(--space-1)));
+  list-style: none;
+}
+
+.log-row {
+  width: 100%;
+  min-height: var(--row);
+  justify-content: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-color: transparent;
+  background: transparent;
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 600;
+  text-align: left;
+  white-space: normal;
+}
+
+.log-row:hover:not(:disabled) {
+  background: var(--surface-3);
+  border-color: transparent;
+}
+
+.log-row[aria-current="step"],
+.log-row[aria-current="step"]:hover:not(:disabled) {
+  background: var(--brand-bg);
+  border-color: var(--brand-text);
+}
+
+.log-row.tirada,
+.log-row.ajuste,
+.log-row.start {
+  font-weight: 700;
+}
+
+.log-row.jugada {
+  padding-left: var(--space-6);
+  color: var(--text-muted);
+}
+
+.log-row.jugada[aria-current="step"] {
+  color: var(--text);
+}
+
+.log-row .dot {
+  margin-top: 0;
+}
+
+.log-num {
+  flex: none;
+  min-width: 24px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.log-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.log-mark {
+  flex: none;
+  color: var(--mark);
+}
+
+.log-pager {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  gap: var(--space-2);
+}
+
+.log-pager button {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+/* ===== Táctil ===== */
+
+@media (pointer: coarse) {
+  .log-list {
+    --row: var(--tap);
+  }
+
+  .replay-turns button,
+  .log-pager button {
+    min-height: var(--tap);
+  }
+}
+
+/* ===== Carga ===== */
+
+.skeleton {
+  border-radius: var(--radius-12);
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface-3) 50%, var(--surface) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.2s ease-in-out infinite;
+}
+
+.skeleton-bar {
+  height: 48px;
+}
+
+.skeleton-board {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-16);
+}
+
+.skeleton-deck {
+  height: 320px;
+}
+
+@keyframes skeleton-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

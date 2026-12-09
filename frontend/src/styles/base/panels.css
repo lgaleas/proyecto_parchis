@@ -1,0 +1,54 @@
+/* frontend/src/styles/base/panels.css */
+
+.panel {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-12);
+  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 64px);
+  box-shadow: var(--shadow-md);
+}
+
+.panel h2 {
+  font-size: var(--fs-20);
+  line-height: var(--lh-28);
+  font-weight: 700;
+}
+
+.panel h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: 700;
+}
+
+.prompt {
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+}
+
+.hint {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  color: var(--text-muted);
+}
+
+.hint.error {
+  color: var(--danger-text);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.label {
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}

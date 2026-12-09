@@ -1,0 +1,39 @@
+/* frontend/src/styles/base/tabs.css */
+
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-12);
+  background: var(--surface);
+  scrollbar-width: none;
+}
+
+.tab {
+  flex: none;
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border-color: transparent;
+  background: transparent;
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+@media (hover: hover) {
+  .tab:hover:not(.active):not(:disabled) {
+    background: var(--surface-3);
+    border-color: transparent;
+    color: var(--text);
+  }
+}
+
+.tab.active,
+.tab.active:hover:not(:disabled) {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}

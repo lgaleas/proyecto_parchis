@@ -1,0 +1,79 @@
+/* frontend/src/styles/base/charts.css */
+/* Gráficos SVG propios (components/Informes/charts.jsx): ejes, líneas, bandas, barras y puntos. */
+
+.chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.chart text {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+}
+
+.chart .axis-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.chart .gridline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart .zero {
+  stroke: var(--border-strong);
+  stroke-width: 2;
+}
+
+.chart .ref line {
+  stroke: currentColor;
+  stroke-dasharray: 4 4;
+  stroke-opacity: 0.8;
+}
+
+.chart .ref text {
+  fill: currentColor;
+}
+
+.chart .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart .band {
+  fill: currentColor;
+  fill-opacity: 0.16;
+}
+
+.chart .bar,
+.chart .dot {
+  fill: currentColor;
+}
+
+.chart .dot {
+  fill-opacity: 0.85;
+}
+
+.chart .dot.pickable {
+  cursor: pointer;
+}
+
+.chart .dot.pickable:hover {
+  fill-opacity: 1;
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.chart .error {
+  stroke: var(--text);
+  stroke-width: 2;
+}

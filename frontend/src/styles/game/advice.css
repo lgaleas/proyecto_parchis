@@ -1,0 +1,143 @@
+/* frontend/src/styles/game/advice.css */
+/* Consejo de la IA y tabla de jugadas posibles. */
+
+.advice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-8);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.advice-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.advice .chip {
+  background: rgb(44 26 18 / 0.16);
+  color: var(--accent-ink);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.advice .chip.danger {
+  background: var(--danger);
+  color: #fff;
+}
+
+.advice kbd { background: rgb(255 255 255 / 0.24); }
+
+.advice button.primary {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: var(--accent);
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.plan li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  font-weight: 700;
+}
+
+.step-num {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-ink);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+button.done {
+  min-height: var(--tap);
+  font-weight: 800;
+}
+
+.move {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+}
+
+.move-arrow { opacity: 0.64; }
+
+.alternatives { margin-top: var(--space-2); }
+
+.alternatives summary {
+  padding: var(--space-1) 0;
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.options-table tbody tr { cursor: pointer; }
+
+.options-table tbody tr:hover,
+.options-table tbody tr.active {
+  background: var(--surface-4);
+}
+
+.options-table tbody tr.recommended td:first-child {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.prob {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.prob.rough { opacity: 0.64; }
+.delta-neg { color: var(--danger-text); }
+.delta-zero { color: var(--success-text); }
+
+/* Táctil: sin teclado la columna # no aporta; el marcador pasa a la columna de la jugada */
+@media (hover: none) and (pointer: coarse) {
+  .options-table th:first-child,
+  .options-table td:first-child {
+    display: none;
+  }
+
+  .options-table tbody tr.recommended td:first-child {
+    box-shadow: none;
+  }
+
+  .options-table tbody tr.recommended td:nth-child(2) {
+    box-shadow: inset 4px 0 0 var(--accent);
+  }
+}

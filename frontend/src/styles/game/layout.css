@@ -1,0 +1,156 @@
+/* frontend/src/styles/game/layout.css */
+
+/* ===== Móvil (< 900px): estado, tablero, acción, controles, medidor ===== */
+
+.app {
+  --pad: var(--space-3);
+  --bar: 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-height: calc(100vh - var(--appbar));
+  min-height: calc(100dvh - var(--appbar));
+  padding: var(--pad);
+  background: radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, var(--bg) 68%);
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.column.actions { display: contents; }
+
+.setup,
+.status { order: 1; }
+
+.stage {
+  order: 2;
+  justify-self: center;
+  width: min(100%, 760px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.slot {
+  order: 3;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.controls { order: 4; }
+
+.column.info {
+  order: 5;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ===== Asientos ===== */
+
+.mine { --seat: var(--mine); }
+.rival { --seat: var(--rival); }
+
+.turn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.turn::before {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--seat, var(--accent));
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.08);
+}
+
+.slot > .panel { border-left: 4px solid var(--seat); }
+.slot > .panel.adjust { border-left-color: var(--info); }
+
+/* ===== Tablet / portátil (900px - 1279px) ===== */
+
+@media (min-width: 900px) {
+  .app {
+    --pad: var(--space-4);
+    --board: max(320px, min(720px, calc(100vh - var(--appbar) - 144px), calc(100vw - 424px)));
+    --board: max(320px, min(720px, calc(100dvh - var(--appbar) - 144px), calc(100vw - 424px)));
+    --stage: calc(var(--board) + 2 * var(--bar) + 2 * var(--space-2));
+    grid-template-columns: 368px var(--board);
+    grid-template-rows: var(--stage) auto;
+    justify-content: center;
+    align-content: center;
+    gap: var(--space-4);
+  }
+
+  .column.actions {
+    grid-column: 1;
+    grid-row: 1;
+    height: var(--stage);
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .column.actions > * { flex: none; }
+
+  .column.actions > .setup {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .column.actions > .slot {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .stage {
+    grid-column: 2;
+    grid-row: 1;
+    width: var(--board);
+  }
+
+  /* Fila inferior: dos paneles con la altura de su contenido */
+  .column.info {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-direction: row;
+  }
+
+  .column.info > .panel {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+/* ===== Escritorio (>= 1280px) ===== */
+
+@media (min-width: 1280px) {
+  .app {
+    --board: max(320px, min(720px, calc(100vh - var(--appbar) - 144px), calc(100vw - 760px)));
+    --board: max(320px, min(720px, calc(100dvh - var(--appbar) - 144px), calc(100vw - 760px)));
+    grid-template-columns: 368px var(--board) 328px;
+    grid-template-rows: var(--stage);
+  }
+
+  .column.info {
+    grid-column: 3;
+    grid-row: 1;
+    height: var(--stage);
+    flex-direction: column;
+  }
+
+  .column.info > .panel {
+    flex: none;
+  }
+}

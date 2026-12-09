@@ -1,0 +1,6 @@
+# backend/requirements.txt
+fastapi>=0.118
+uvicorn[standard]==0.32.0
+numpy
+torch
+matplotlib

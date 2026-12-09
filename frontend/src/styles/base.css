@@ -1,0 +1,15 @@
+/* frontend/src/styles/base.css */
+/*
+ * Primitivas de interfaz. Se cargan ANTES que los componentes: los CSS de
+ * cada componente pueden ajustarlas con selectores más específicos.
+ */
+@import './base/panels.css';
+@import './base/buttons.css';
+@import './base/chips.css';
+@import './base/forms.css';
+@import './base/tabs.css';
+@import './base/tables.css';
+@import './base/feedback.css';
+@import './base/report.css';
+@import './base/charts.css';
+@import './base/visual.css';

@@ -1,0 +1,84 @@
+/* frontend/src/styles/game/keyboard.css */
+/*
+ * Estado del teclado. La franja es siempre visible y de altura fija (nada se mueve):
+ * verde = listo, azul = escribiendo, ámbar = sin foco. El marco del tablero repite
+ * el color (data-keys en .app) y sin foco el tablero se atenúa.
+ */
+
+.key-status {
+  --tone: var(--success-text);
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--tone);
+  border-radius: var(--radius-8);
+  background: var(--success-bg);
+  color: var(--tone);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.key-status.info {
+  --tone: var(--info-text);
+  background: var(--info-bg);
+}
+
+.key-status.warning {
+  --tone: var(--warning-text);
+  background: var(--warning-bg);
+}
+
+.key-status.warning > .icon {
+  animation: key-blink 1.2s ease-in-out infinite;
+}
+
+.key-status-text {
+  flex: 1;
+  min-width: 0;
+}
+
+@keyframes key-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Marco del tablero: solo con teclado físico */
+@media (hover: hover) and (pointer: fine) {
+  .app[data-keys] .board {
+    transition: box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+  }
+
+  .app[data-keys="ready"] .board {
+    box-shadow: 0 0 0 4px var(--success), var(--shadow-lg);
+  }
+
+  .app[data-keys="typing"] .board {
+    box-shadow: 0 0 0 4px var(--info-text), var(--shadow-lg);
+  }
+
+  .app[data-keys="away"] .board {
+    box-shadow: 0 0 0 4px var(--warning-text), var(--shadow-lg);
+    opacity: 0.56;
+    filter: grayscale(0.6);
+  }
+}
+
+/* Táctil: sin teclado no hay nada que anunciar */
+@media (hover: none) and (pointer: coarse) {
+  .key-status {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key-status.warning > .icon {
+    animation: none;
+  }
+}

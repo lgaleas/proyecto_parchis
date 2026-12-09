@@ -1,0 +1,143 @@
+/* frontend/src/styles/base/visual.css */
+/* Primitivas visuales: ayuda en un toque, medidores, filas de chips y KPI con icono. */
+
+/* ===== Cabecera de tarjeta con ayuda ===== */
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.info-tip {
+  position: relative;
+  flex: none;
+}
+
+.info-tip summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  list-style: none;
+  cursor: pointer;
+}
+
+.info-tip summary::-webkit-details-marker {
+  display: none;
+}
+
+.info-tip[open] summary {
+  background: var(--brand-bg);
+  color: var(--brand-text);
+}
+
+@media (hover: hover) {
+  .info-tip summary:hover {
+    background: var(--surface-3);
+    color: var(--text);
+  }
+}
+
+.info-tip p {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  z-index: 20;
+  width: min(320px, calc(100vw - 48px));
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-8);
+  background: var(--surface-3);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-12);
+  line-height: var(--lh-20);
+  color: var(--text);
+}
+
+@media (pointer: coarse) {
+  .info-tip summary {
+    width: var(--tap);
+    height: var(--tap);
+  }
+}
+
+/* ===== Medidor: barra + cifra ===== */
+
+.gauge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+.gauge.good { color: var(--success-text); }
+.gauge.warn { color: var(--warning-text); }
+.gauge.bad { color: var(--danger-text); }
+.gauge.brand { color: var(--brand-text); }
+
+.gauge-bar {
+  flex: none;
+  width: 64px;
+  height: 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-4);
+  color: inherit;
+  overflow: hidden;
+  appearance: none;
+}
+
+.gauge-bar::-webkit-progress-bar {
+  background: var(--surface-4);
+}
+
+.gauge-bar::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.gauge-bar::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.gauge-value {
+  min-width: 40px;
+  text-align: right;
+}
+
+/* ===== KPI con icono y fondo tintado ===== */
+
+.kpi-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.kpi.good { background: var(--success-bg); }
+.kpi.bad { background: var(--danger-bg); }
+
+.kpi.good .kpi-head .icon { color: var(--success-text); }
+.kpi.bad .kpi-head .icon { color: var(--danger-text); }
+.kpi.brand .kpi-head .icon { color: var(--brand-text); }
+.kpi.accent .kpi-head .icon { color: var(--accent); }
+
+/* ===== Filas de chips y etiquetas con icono ===== */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.label-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}

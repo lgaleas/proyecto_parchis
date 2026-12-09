@@ -1,0 +1,40 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== Node / frontend =====
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+pnpm-debug.log*
+
+# ===== Entorno =====
+.env
+.env.*
+!.env.example
+
+# ===== Datos personales y generados (NUNCA al repo) =====
+backend/partidas/
+backend/ajustes/
+backend/informes/
+
+# ===== Modelos: pesos, respaldos, candidatos y corridas =====
+backend/models/**
+# Para publicar SOLO el modelo en uso, quita el # de la línea siguiente:
+# !backend/models/parchis.pt
+
+# ===== Temporales, editores y SO =====
+*.tmp
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Volcados generados por unir_proyecto.sh
+codigo_*.txt

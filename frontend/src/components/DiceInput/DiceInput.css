@@ -1,0 +1,250 @@
+/* frontend/src/components/DiceInput/DiceInput.css */
+
+.dice-input-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.dice-input-panel.is-verdict {
+  padding: var(--space-3);
+  border-color: var(--danger);
+  background: linear-gradient(180deg, var(--danger-bg) 0%, var(--surface) 100%);
+  box-shadow: 0 0 0 1px var(--danger), var(--shadow-md);
+}
+
+.dice-input-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 28px;
+}
+
+.dice-input-head h3 {
+  margin-bottom: 0;
+}
+
+.dice-input-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+button.chip-btn {
+  min-height: 24px;
+  height: 24px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+.dice-input-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.dice-input-foot button {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+.gem-manual-btn {
+  border-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.dice-input-hint {
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ===== Previsualización táctica en el teclado (2º dado) ===== */
+
+.dice-pad.with-preview .face {
+  height: 52px;
+  flex-direction: column;
+  gap: 0;
+  padding: var(--space-1) 0;
+}
+
+.face-main {
+  font-family: var(--font-mono);
+  font-size: var(--fs-20);
+  line-height: var(--lh-24);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice-pad.with-preview .face-main {
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+.face-sub {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+}
+
+.face.keep-good {
+  background: color-mix(in srgb, var(--success) 20%, transparent);
+  border-color: var(--success);
+  color: var(--success-text);
+}
+
+.face.keep-flat {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+.face.keep-warn {
+  background: var(--warning-bg);
+  border-color: var(--warning);
+  color: var(--warning-text);
+}
+
+.face.must-rotate {
+  background: color-mix(in srgb, var(--danger) 28%, transparent);
+  border-color: var(--danger);
+  color: var(--danger-text);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+/* ===== Veredicto integrado sin scroll ===== */
+
+.verdict {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.verdict-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-8);
+  background: var(--danger);
+  color: #fff;
+}
+
+.verdict-badge-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.verdict-pill {
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.verdict-dice {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-4);
+  background: rgb(0 0 0 / 0.28);
+  font-family: var(--font-mono);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: 800;
+}
+
+.verdict-metrics {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  text-align: right;
+}
+
+.verdict-loss {
+  font-size: var(--fs-16);
+  line-height: var(--lh-20);
+  font-weight: 800;
+}
+
+.verdict-instruction {
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  color: var(--text);
+}
+
+.verdict-pad {
+  margin-bottom: 0;
+}
+
+.verdict-pad .face {
+  height: 40px;
+  border-color: var(--accent-soft);
+  background: var(--surface-3);
+}
+
+.verdict-pad .face:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.verdict-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  gap: var(--space-2);
+}
+
+.verdict-actions button {
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+}
+
+.verdict-rotate-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+}
+
+.verdict-rotate-btn.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.verdict-keep-btn {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+
+/* ===== Táctil: objetivos de 32-40px ===== */
+
+@media (pointer: coarse) {
+  button.chip-btn {
+    min-height: 32px;
+    height: 32px;
+  }
+
+  .dice-input-foot button,
+  .verdict-actions button {
+    min-height: var(--tap);
+  }
+}

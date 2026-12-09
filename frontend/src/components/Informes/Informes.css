@@ -1,0 +1,358 @@
+/* frontend/src/components/Informes/Informes.css */
+
+.report-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-20);
+  line-height: var(--lh-28);
+  font-weight: 800;
+}
+
+.section-title > .icon {
+  color: var(--brand-text);
+}
+
+/* ===== ¿Cómo vas? Barras de % con la raya del 50 % ===== */
+
+.rate-list,
+.split-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.rate-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 64px 72px;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rate-label,
+.split-label {
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rate-track {
+  position: relative;
+  display: block;
+  height: 16px;
+}
+
+.rate-fill {
+  display: block;
+  width: 100%;
+  height: 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  color: inherit;
+  overflow: hidden;
+  appearance: none;
+}
+
+.rate-fill::-webkit-progress-bar {
+  background: var(--surface-3);
+}
+
+.rate-fill::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.rate-fill::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background: currentColor;
+}
+
+.rate-half {
+  position: absolute;
+  top: calc(-1 * var(--space-1));
+  bottom: calc(-1 * var(--space-1));
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--text);
+  opacity: 0.48;
+}
+
+.rate-value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rate-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Lo que falta para igualar: una cifra grande y una frase */
+.goal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--brand-soft);
+  border-radius: var(--radius-8);
+  background: var(--brand-bg);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+}
+
+.goal-number {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 40px;
+  line-height: 40px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-text);
+}
+
+.record-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  grid-column: 1 / -1;
+}
+
+.record-form .hint.error {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+/* ===== ¿Suerte o juego? Barras divergentes desde el 0 ===== */
+
+.split-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 80px;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.split-row.total .split-label,
+.split-row.total .split-value {
+  font-weight: 800;
+}
+
+.split-track {
+  position: relative;
+  display: block;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+}
+
+.split-track::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--space-1));
+  bottom: calc(-1 * var(--space-1));
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.split-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--size);
+}
+
+.split-bar.up {
+  left: 50%;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  background: var(--success);
+}
+
+.split-bar.down {
+  right: 50%;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  background: var(--danger);
+}
+
+.split-value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Etiquetas bajo la columna de las barras (96 + 12 a la izquierda, 80 + 12 a la derecha) */
+.split-axis {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 92px 0 108px;
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  color: var(--text-muted);
+}
+
+/* ===== En la mesa: comes frente a te comen ===== */
+
+.duel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.duel-side {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.duel-side b {
+  font-family: var(--font-mono);
+  font-size: var(--fs-20);
+  line-height: var(--lh-24);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.duel-side b.good { color: var(--success-text); }
+.duel-side b.bad { color: var(--danger-text); }
+
+.duel-track {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--success) var(--share), var(--danger) var(--share));
+}
+
+@media (max-width: 599px) {
+  .rate-row {
+    grid-template-columns: 80px minmax(0, 1fr) 64px;
+  }
+
+  .rate-count {
+    display: none;
+  }
+
+  .split-row {
+    grid-template-columns: 80px minmax(0, 1fr) 72px;
+  }
+
+  .split-axis {
+    padding: 0 84px 0 92px;
+  }
+
+  .goal {
+    gap: var(--space-3);
+    font-size: var(--fs-12);
+    line-height: var(--lh-20);
+  }
+
+  .goal-number {
+    font-size: var(--fs-24);
+    line-height: var(--lh-32);
+  }
+}
+
+/* ===== Detalle de una partida ===== */
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  justify-content: flex-end;
+  background: rgb(0 0 0 / 0.64);
+}
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(100%, 1040px);
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-4);
+  padding-bottom: calc(var(--space-4) + var(--safe-bottom));
+  border-left: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: var(--shadow-lg);
+  animation: drawer-in 0.2s ease-out;
+}
+
+.drawer > * {
+  flex: none;
+}
+
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: none; }
+}
+
+.drawer-head {
+  position: sticky;
+  top: calc(-1 * var(--space-4));
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.drawer-head h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-20);
+  line-height: var(--lh-28);
+  font-weight: 800;
+}
+
+@media (min-width: 900px) {
+  .drawer {
+    padding: var(--space-6);
+  }
+
+  .drawer-head {
+    top: calc(-1 * var(--space-6));
+    margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0;
+    padding: var(--space-4) var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    animation: none;
+  }
+}
