@@ -9,6 +9,19 @@ conviene **rotar dados con gemas** y lleva tus estadísticas y tu banca.
 - **Frontend:** React 19 · Vite · pnpm (sin librerías de UI ni de gráficos)
 - **Despliegue local:** Docker Compose
 
+## Decisiones técnicas
+
+En una partida real hay que elegir en segundos entre muchas jugadas. El proyecto convierte esa decisión en una recomendación con su probabilidad de ganar.
+
+- **Motor de reglas puro e inmutable:** cada jugada produce un estado nuevo, así que deshacer es guardar el anterior y simular miles de partidas es barato.
+- **IA por autojuego:** red de valor entrenada con TD(λ). Un candidato solo sustituye al campeón si lo supera por pares (mismos dados, colores cambiados) con margen al 95 %.
+- **Búsqueda a dos tiradas:** agrupa posiciones idénticas, cachea los rasgos y reparte el trabajo en un pool de procesos persistente que se cancela si la partida cambia.
+- **Rasgos exactos:** la probabilidad de que te coman cada ficha se calcula con el propio motor sobre las 36 combinaciones de dados, con poda por cotas de alcance.
+- **API desacoplada:** FastAPI responde al instante y el consejo de la IA se pide aparte (`/consejo`), de modo que registrar una jugada nunca espera al modelo.
+- **Frontend sin librerías de UI ni de gráficos:** React 19 con el tablero y las gráficas dibujados en SVG propio.
+- **Estadística rigurosa:** intervalos de Wilson, z-scores y χ² para auditar los dados; ¼ de Kelly con prior Beta para el bote.
+- **Pruebas:** las reglas del motor tienen pruebas con `pytest`, ejecutadas en el CI.
+
 ## Así se ve
 
 **1. Nueva partida.** Eliges bote y gemas, y quién empieza. El tablero SVG se dibuja entero en pantalla y el aviso «Teclado listo» indica que se puede jugar solo con las teclas.
@@ -105,6 +118,16 @@ set -x API_TARGET http://localhost:8000
 pnpm dev
 ```
 
+## Pruebas
+
+Las reglas del motor (salidas, capturas, bloqueos, dobles, pasillo y meta) tienen pruebas con `pytest`:
+
+```fish
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
 ## Estructura
 
 ```
@@ -115,6 +138,7 @@ backend/
   app/api/           endpoints (partidas, informes, trabajos lentos, banca, entrenamiento)
   app/estadisticas/  métricas, banca (Kelly) y disciplina
   app/training/      autojuego TD(λ), evaluación, rendimiento
+  tests/             pruebas del motor, sesión y cálculos puros
 frontend/
   src/components/    tablero SVG, partida, informes, entrenamiento
   src/hooks/         estado de la partida, informes, trabajos
